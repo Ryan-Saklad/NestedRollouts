@@ -1,0 +1,363 @@
+version: v0.4
+
+project:
+  name: "Worst-Case Variance and Optimal Measurement Rates in Nested Bernoulli Rollouts"
+  description: >-
+    In a nested Bernoulli rollout, each of n units draws one independent uniform rank and enters
+    treatment once the rollout rate reaches that rank. For an arbitrary static response function
+    with a polynomial mean curve of degree at most d and variance at most 1 at the measured rates, an unbiased
+    linear contrast measures the deterministic untreated baseline and k positive rollout rates
+    ending at a cap q in (0, 1). We formalize the exact finite activation-time joint law and
+    unbiasedness (Eq. (1) and Section 2.1) and prove the tensorized indicator correlation bound
+    (Lemma 3). For a fixed rule the limiting worst-case variance is P(p, w) = |w|ᵀ R_p |w|. The
+    limiting minimax variance is the minimum of P over exact weights for a fixed grid and over
+    both schedules and exact weights when the grid may vary with population size. We prove
+    attainment of both minima (Theorem 1). We disprove exact
+    optimality of shifted Chebyshev-Lobatto schedules via a four-unit whole-interval counterexample
+    (Theorem 4) and a three-unit measured-rate example (Example 5); characterize when an extra
+    positive measurement strictly reduces the limiting optimum and show all rounds are active in
+    optimal designs whenever d ≥ 2 or q > 1/2 (Theorem 8); prove strict large-population
+    suboptimality of shifted Chebyshev-Lobatto schedules for k ≥ 2d in the improving regime
+    (Theorem 2); establish the exact additive and low-cap linear regimes (Proposition 9); and
+    characterize the fixed-grid criterion as a convex quadratic program (Section 6).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, math.PR, math.OC]
+  msc2020: [62D05, 62K05, 62C20]
+
+sources:
+  - title: "Worst-Case Variance and Optimal Measurement Rates in Nested Bernoulli Rollouts"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the finite nested
+      activation law and unbiasedness (Eq. (1) and Section 2.1), tensorized correlation bound (Lemma 3),
+      limiting minimax variance criterion and attainment (Theorem 1), large-population
+      suboptimality of shifted Chebyshev-Lobatto grids for k ≥ 2d (Theorem 2), four-unit
+      all-rate disproof (Theorem 4), three-unit measured-rate separation (Example 5), strict
+      measurement-count threshold and full activity (Theorem 8), additive and low-cap linear
+      characterization (Proposition 9), and fixed-grid convex quadratic program (Section 6).
+  - title: "Staggered rollout designs enable causal inference under interference without network knowledge"
+    authors:
+      - Mayleen Cortez-Rodriguez
+      - Matthew Eichhorn
+      - Christina Lee Yu
+    id: "Advances in Neural Information Processing Systems 35, 2022"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduces the uniform-rank nested Bernoulli staggered rollout design and polynomial
+      extrapolation estimator under low-order interference (Theorem 2).
+  - title: "Chebyshev rollout schedules for polynomial extrapolation under low-order interference"
+    authors:
+      - CausalSmith
+    id: "CausalSmith working paper CSWP-2026-004v2, doi:10.5281/zenodo.22882630, August 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Establishes rate bounds over a relaxed covariance envelope and poses in Section 4.1 the
+      open question of exact minimax optimality of shifted Chebyshev-Lobatto rates under nested
+      Bernoulli assignment.
+  - title: "Common-uniform rollout covariance design"
+    authors:
+      - CausalSmith
+    id: "CausalSmith archived research run (downgraded), Hugging Face e81c31b"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Computes common-uniform covariance for monomials, exhibits a single-response improvement away
+      from the midpoint, and notes weak monotonicity under adding zero-weight rounds.
+  - title: "On sequences of pairs of dependent random variables"
+    authors:
+      - Hans S. Witsenhausen
+    id: "SIAM Journal on Applied Mathematics 28:100-113, 1975 (doi:10.1137/0128010)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Classical product theorem for maximal correlation underlying the nested Bernoulli covariance
+      bound in Lemma 3.
+  - title: "Optimal designs in regression with correlated errors"
+    authors:
+      - Holger Dette
+      - Andrey Pepelyshev
+      - Anatoly Zhigljavsky
+    id: "Annals of Statistics 44:113-152, 2016 (doi:10.1214/15-AOS1361)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Develops increment transformations and variational design theory for triangular covariance
+      kernels (see also Dette, Pepelyshev and Zhigljavsky 2013 and Dette, Konstantinou and
+      Zhigljavsky 2017).
+  - title: "Optimal spacing and weighting in polynomial prediction"
+    authors:
+      - Paul G. Hoel
+      - Arnold Levine
+    id: "Annals of Mathematical Statistics 35:1553-1560, 1964 (doi:10.1214/aoms/1177700379)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Classical polynomial extrapolation design context (together with Elfving 1952).
+  - title: "Duffin and Schaeffer inequality revisited"
+    authors:
+      - Geno Nikolov
+    id: "Constructive Mathematical Analysis 8:81-92, 2025 (doi:10.33205/cma.1632536)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Endpoint derivative comparison via Lagrange interpolation (following Duffin and Schaeffer
+      1941 and Shadrin 1992) related to Lemma 11.
+  - title: "An exact extremal polynomial for the multigrid V-cycle bound of Lottes"
+    authors:
+      - K. Hübner
+    id: "Hexagon 2612.06031v2, December 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Uses shifted sine-squared nodes and alternating signs in a related continuous weighted
+      extremal polynomial problem (Theorem 1, first proof).
+  - title: "Estimating the total treatment effect in randomized experiments with unknown network structure"
+    authors:
+      - C. L. Yu
+      - E. M. Airoldi
+      - C. Borgs
+      - J. T. Chayes
+    id: "Proceedings of the National Academy of Sciences 119(44):e2208975119, 2022 (doi:10.1073/pnas.2208975119)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bernoulli randomized estimation of total treatment effects under unknown network structure."
+  - title: "Analysis of two-stage rollout designs with clustering for causal inference under network interference"
+    authors:
+      - M. Cortez-Rodriguez
+      - M. Eichhorn
+      - C. L. Yu
+    id: "Proceedings of Machine Learning Research 258:3970-3978, 2025"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Two-stage rollout design with clustering under network interference."
+  - title: "Optimal experimental design for staggered rollouts"
+    authors:
+      - R. Xiong
+      - S. Athey
+      - M. Bayati
+      - G. Imbens
+    id: "Management Science 70(8):5317-5336, 2024 (doi:10.1287/mnsc.2023.4928)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Optimal staggered rollout timing under dynamic treatment effects."
+  - title: "Robust signal maximization in spillover experiments"
+    authors:
+      - K. Borusyak
+      - P. Hull
+      - E. Munro
+    id: "arXiv:2607.18601v4, 2026"
+    type: preprint
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Minimax signal optimization in linear spillover experiments."
+  - title: "CausalSmith: A formally grounded, self-improving agentic framework for automated research in causal inference"
+    authors:
+      - J. Tan
+      - V. Syrgkanis
+    id: "arXiv:2607.22511v4, 2026"
+    type: preprint
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Framework paper for the CausalSmith rollout-schedule working papers."
+  - title: "Heuristic approach to the Kolmogorov-Smirnov theorems"
+    authors:
+      - J. L. Doob
+    id: "Annals of Mathematical Statistics 20:393-403, 1949 (doi:10.1214/aoms/1177729991)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical Brownian-bridge transformation underlying triangular covariance kernel transformations."
+  - title: "Certain properties of Gaussian processes and their first-passage times"
+    authors:
+      - C. B. Mehr
+      - J. A. McFadden
+    id: "Journal of the Royal Statistical Society, Series B 27:505-522, 1965 (doi:10.1111/j.2517-6161.1965.tb00611.x)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Triangular covariance kernel representations and Markovian Gaussian processes."
+  - title: "Gauss-Markov processes as space-time scaled stationary Ornstein-Uhlenbeck processes"
+    authors:
+      - M. Barczy
+      - P. Kern
+    id: "arXiv:1409.7253, 2014"
+    type: preprint
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Space-time scaling of Brownian-bridge and triangular covariance kernels to exponential kernels."
+  - title: "Capacitary measures for completely monotone kernels via singular control"
+    authors:
+      - A. Alfonsi
+      - A. Schied
+    id: "SIAM Journal on Control and Optimization 51:1758-1780, 2013 (doi:10.1137/120862223)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Capacitary and optimal-design properties of exponential and completely monotone kernels."
+  - title: "Non-interactive simulation of joint distributions: The Hirschfeld-Gebelein-Rényi maximal correlation and the hypercontractivity ribbon"
+    authors:
+      - S. Kamath
+      - V. Anantharam
+    id: "50th Annual Allerton Conference on Communication, Control, and Computing, pp. 1057-1064, 2012 (doi:10.1109/Allerton.2012.6483335)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 2.1 discusses maximal correlation tensorization (following Witsenhausen 1975) related to Lemma 3."
+  - title: "Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités"
+    authors:
+      - S. Bernstein
+    id: "Communications de la Société Mathématique de Kharkov 13:1-2, 1912"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical Bernstein polynomial approximation used in the large-population lower-bound construction (Theorem 1)."
+  - title: "A better bound on the variance"
+    authors:
+      - R. Bhatia
+      - C. Davis
+    id: "American Mathematical Monthly 107(4):353-357, 2000 (doi:10.2307/2589180)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bounded-support variance inequality Var(f) <= (hi - E[f])(E[f] - lo), cited in Foundations/Decision/Expectation.lean."
+
+related_formalizations:
+  - id: "https://github.com/Jiyuan-Tan/CausalSmith/blob/a7085d88d2e4b30003db7097ca374f4718da0f01/CausalSmith/CausalSmith/Experimentation/EXP_RolloutChebyshevMinimax_Research/Basic.lean"
+    relationship: independent
+    note: >-
+      The CausalSmith Lean formulation (J. Tan, revision a7085d88) defines the rollout
+      schedule problem with a symbolic cross-round risk benchmark without encoding the shared-rank
+      nested assignment law. This repository independently constructs the finite nested activation
+      law and proves all finite and asymptotic minimax results from scratch on Mathlib, with no
+      adapted or vendored third-party Lean code.
+  - id: "https://github.com/huebner21/lottes-optimal-polynomial/blob/e603f539/Lean/Alternation.lean"
+    relationship: independent
+    note: >-
+      Mentioned for comparison in `Statistics/Estimation/NestedCheb.lean` (line 25) alongside the
+      first proof of Theorem 1 in Hübner (2026); here the alternating sign rule is proved
+      independently by repeated root division and reflection, and no external Lean code is imported
+      or copied.
+
+status:
+  scope: >-
+    Challenge.lean states all ten principal theorems in elementary finite probability using only
+    Mathlib imports: exact finite joint rollout law and unbiasedness (Eq. (1) and Section 2.1), tensorized
+    correlation and price upper bound (Lemma 3), limiting minimax threshold characterizations and
+    attainment (Theorem 1), strict suboptimality of shifted Chebyshev-Lobatto schedules for k ≥ 2d
+    (Theorem 2), four-unit whole-interval disproof (Theorem 4), three-unit measured-rate separation
+    (Example 5), strict gain from an extra round and full activity (Theorem 8), additive and
+    low-cap linear regimes (Proposition 9), and fixed-grid convex quadratic programming (Section 6).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    Challenge.lean models the shared uniform-rank rollout via exact finite per-unit activation-time
+    interval masses on `Option (Fin k)` rather than continuous `[0, 1]` uniform variables, proving
+    all marginal and paired Bernoulli laws identically. Theorem 1 is formalized in its exact
+    asymptotic threshold and attainment forms (`fixedSharp`, `nestedGridMinimax`, `nestedMinimax`,
+    `optimalGrid`, `optimalRollout`), which directly imply the manuscript's real-limit identities
+    for every intermediate response class. Internally, the Lean proofs use Mathlib's Tietze
+    extension for the continuous sign profile (Lemma 6) and root division with the intermediate
+    value theorem for the odd-node derivative sign (Lemma 11). In Theorem 8
+    (`more_measurements_strict_gain`), the second conjunct (full activity of minimizing designs)
+    states the hypothesis `2 ≤ k` explicitly; the remaining `k = 1, d = 1` case is trivial because
+    polynomial exactness forces `w 0 = 1 / q ≠ 0`.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: NestedRollouts.Main
+  statements:
+    - source: "Eq. (1) and Section 2.1 (Finite nested joint law and unbiasedness)"
+      lean: NestedRollouts.Main.joint_rollout_law
+      module: Solution
+      status: proved
+      note: "Finite independent activation-time probability vector yields monotone assignments, exact one-round and two-round marginals, contrast variance equal to risk, and unbiasedness for f(1) - f(0)."
+    - source: "Lemma 3 (Tensorized correlation)"
+      lean: NestedRollouts.Main.tensorized_correlation
+      module: Solution
+      status: proved
+      note: "Arithmetic-mean Witsenhausen bound 2 |Cov(f(Z(s)), g(Z(t)))| ≤ R(s, t) (v_f(s) + v_g(t)) and correlation-price upper bound risk f p w ≤ v * price p w."
+    - source: "Theorem 1 (Limiting design criterion — threshold equivalences)"
+      lean: NestedRollouts.Main.limiting_design_criterion
+      module: Solution
+      status: proved
+      note: "Exact equivalence between zero-mean budget feasibility (fixed rule, fixed grid, or moving schedules) and correlation price certificates holding for all n on the measured-rate class."
+    - source: "Theorem 1 (Limiting design criterion — attainment and lower witnesses)"
+      lean: NestedRollouts.Main.limiting_optimum_attained
+      module: Solution
+      status: proved
+      note: "Attainment of minimizing exact rules on any fixed schedule and over all strict k-round schedules, with uniform eventual zero-mean witnesses above every smaller threshold."
+    - source: "Theorem 2 (When the shifted grid loses)"
+      lean: NestedRollouts.Main.shifted_lobatto_suboptimal
+      module: Solution
+      status: proved
+      note: "For k ≥ 2d and (d ≥ 2 or q > 1/2), every exact rule on the shifted Chebyshev-Lobatto grid admits a strictly lower-price k-round competitor and one fixed rule uniformly beats every grid rule on Z_n for all large n."
+    - source: "Theorem 4 (Four units suffice)"
+      lean: NestedRollouts.Main.four_unit_uniform_separation
+      module: Solution
+      status: proved
+      note: "For all n + 4 units, d = 1, k = 2, q = 12/23, cap 121269/800, a single zero-mean response capped on all of [0, 1] forces variance ≥ 1767491/3174 on lobatto 2 (12/23), while (1/2, 12/23) achieves ≤ 69608/125."
+    - source: "Example 5 (A cap only at measured rates)"
+      lean: NestedRollouts.Main.three_unit_measured_separation
+      module: Solution
+      status: proved
+      note: "For all n + 3 units, d = 1, k = 2, q = 4/5, cap 136/125, (16/25, 4/5) with weights (5/16, 1) achieves ≤ 19771/12000 < 953/570 against every exact rule on lobatto 2 (4/5)."
+    - source: "Theorem 8 (Strict gain from an extra round)"
+      lean: NestedRollouts.Main.more_measurements_strict_gain
+      module: Solution
+      status: proved
+      note: "For 1 ≤ d ≤ k and (d ≥ 2 or q > 1/2), a fixed (k + 1)-round rule beats every k-round rule on Z_n for all large n, and every optimal k-round design (k ≥ 2) uses all rounds with nonzero weights."
+    - source: "Proposition 9 (Additivity and low caps)"
+      lean: NestedRollouts.Main.linear_and_additive_regime
+      module: Solution
+      status: proved
+      note: "For d = 1 and n ≥ 1, the additive minimax risk on every grid with variance capped at 1 throughout [0,q] is ((1-q)/q)/(s(1-s)), s = min(q,1/2). For q ≤ 1/2 the value 1/q² holds even on the full mean-degree-one class with measured-rate caps. When q > 1/2 and k ≥ 2, using 1/2 strictly improves on the terminal-only price 1/q²."
+    - source: "Section 6 (Fixed-grid convex quadratic program)"
+      lean: NestedRollouts.Main.fixed_grid_convex_qp
+      module: Solution
+      status: proved
+      note: "Convexity of energy corr p on every valid schedule and characterization of price p w as the least energy over componentwise majorants h ≥ w and h ≥ -w."

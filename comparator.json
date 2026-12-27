@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NestedRollouts.Main.joint_rollout_law",
+    "NestedRollouts.Main.tensorized_correlation",
+    "NestedRollouts.Main.limiting_design_criterion",
+    "NestedRollouts.Main.limiting_optimum_attained",
+    "NestedRollouts.Main.shifted_lobatto_suboptimal",
+    "NestedRollouts.Main.four_unit_uniform_separation",
+    "NestedRollouts.Main.three_unit_measured_separation",
+    "NestedRollouts.Main.more_measurements_strict_gain",
+    "NestedRollouts.Main.linear_and_additive_regime",
+    "NestedRollouts.Main.fixed_grid_convex_qp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
